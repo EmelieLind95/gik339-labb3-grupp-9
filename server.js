@@ -62,13 +62,15 @@ server.get("/tasks", (req, res) => {
  *
  * Skriv din kod här nedanför: ** */
 server.post("/tasks", (req, res) => {
-  const addTask =
-    (req.body.nextID(),
-    req.body.title,
-    req.body.dueDate,
-    req.body.completed ? true : false);
-  res.send(tasks.push(addTask));
+  const taskId = req.body.nextId();
+  const taskTitle = req.body.title;
+  const taskDueDate = req.body.dueDate;
+  const taskCompleted = req.body.completed ? true : false;
+
+  const addTask = tasks.push(taskId, taskTitle, taskDueDate, taskCompleted);
+  res.send(addTask);
 });
+
 /* ** Uppgift 4:
  * Skapa en GET-endpoint för att hämta *en* task.
  * Id för önskad task ska tas emot som en url-parameter.
