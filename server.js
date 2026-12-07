@@ -61,14 +61,22 @@ server.get("/tasks", (req, res) => {
  * Annars ska servern svara med den skapade uppgiften och en statuskod som visar att något har skapats.
  *
  * Skriv din kod här nedanför: ** */
+
+let nextId = 1;
+
 server.post("/tasks", (req, res) => {
-  const taskId = req.body.nextId();
   const taskTitle = req.body.title;
   const taskDueDate = req.body.dueDate;
   const taskCompleted = req.body.completed ? true : false;
 
-  const addTask = tasks.push(taskId, taskTitle, taskDueDate, taskCompleted);
-  res.send(addTask);
+  const newTask = { id: nextId++, taskTitle, taskDueDate, taskCompleted };
+
+  if (taskTitle == null) {
+    console.log("Ingen indata");
+  }
+
+  tasks.push(newTask);
+  res.status(201).json(newTask);
 });
 
 /* ** Uppgift 4:
