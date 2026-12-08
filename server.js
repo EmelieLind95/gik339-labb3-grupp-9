@@ -35,6 +35,7 @@ const tasks = []; // ändra inte namnet på denna variabel
  * Skriv din kod här nedanför: ** */
 const express = require("express");
 const server = express();
+server.use(express.json());
 
 server.listen(PORT, () => {
   console.log(`Express server listening on port ${PORT}`);
@@ -62,21 +63,28 @@ server.get("/tasks", (req, res) => {
  *
  * Skriv din kod här nedanför: ** */
 
-let nextId = 1;
-
 server.post("/tasks", (req, res) => {
-  const taskTitle = req.body.title;
-  const taskDueDate = req.body.dueDate;
-  const taskCompleted = req.body.completed ? true : false;
+  //title och dueDate som skickas av användaren.
+  const title = req.body.title;
+  const dueDate = req.body.dueDate;
 
-  const newTask = { id: nextId++, taskTitle, taskDueDate, taskCompleted };
-
-  if (taskTitle == null) {
-    console.log("Ingen indata");
+  // kontrollerar att title finns, annars felkod 422 (fick från test, valde 400 först).
+  if (!title) {
+    return res.status(422).send({ error: "Saknas indata" });
   }
 
+  /* skapar objekt för ny uppgift. Lägger in unikt id från funktion,
+     title, dueDate samt sätter status till falsk. */
+  const newTask = {
+    id: nextId(),
+    title,
+    dueDate,
+    done: false,
+  };
+
+  // lägger in ny uppgift i array tasks och response från server.
   tasks.push(newTask);
-  res.status(201).json(newTask);
+  res.status(201).send(newTask);
 });
 
 /* ** Uppgift 4:
@@ -85,3 +93,14 @@ server.post("/tasks", (req, res) => {
  * Servern ska svara med den task som hittas, eller med en lämplig felkod om ingen task med det id:t finns.
  *
  * Skriv din kod här nedanför: ** */
+
+server.get("/tasks/:id", (req, res) => {
+  const getId = Number(req.params.id);
+  const task = tasks.find((id) => id.id == getId);
+
+  if (!task) {
+    return res.status(404).send({ error: "finner inget id" });
+  }
+
+  res.status(200).send(task);
+});
