@@ -73,8 +73,8 @@ server.post("/tasks", (req, res) => {
     return res.status(422).send({ error: "Saknas indata" });
   }
 
-  /* skapar objekt för ny uppgift. Lägger in unikt id från funktion,
-     title, dueDate samt sätter status till falsk. */
+  /* skapar objekt för ny uppgift. Lägger in unikt id från funktion nextId(),
+     title, dueDate samt sätter uppgiftens status till falsk. */
   const newTask = {
     id: nextId(),
     title,
