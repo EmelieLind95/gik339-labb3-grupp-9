@@ -95,8 +95,8 @@ server.post("/tasks", (req, res) => {
  * Skriv din kod här nedanför: ** */
 
 server.get("/tasks/:id", (req, res) => {
-  const getId = Number(req.params.id);
-  const task = tasks.find((id) => id.id == getId);
+  const getId = req.params.id;
+  const task = tasks.find((id) => id.id === getId);
 
   if (!task) {
     return res.status(404).json({ error: "finner inget id" });
