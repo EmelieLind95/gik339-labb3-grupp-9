@@ -82,7 +82,7 @@ server.post("/tasks", (req, res) => {
     done: false,
   };
 
-  // lägger in ny uppgift i array tasks och response från server.
+  // lägger in ny uppgift i array tasks och response från server med statuskod 201.
   tasks.push(newTask);
   res.status(201).send(newTask);
 });
@@ -99,8 +99,8 @@ server.get("/tasks/:id", (req, res) => {
   const task = tasks.find((id) => id.id == getId);
 
   if (!task) {
-    return res.status(404).send({ error: "finner inget id" });
+    return res.status(404).json({ error: "finner inget id" });
   }
 
-  res.status(200).send(task);
+  res.status(200).json(task);
 });
